@@ -1,65 +1,91 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+
+export default function HomePage() {
+  const [showVideo, setShowVideo] = useState(false);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen bg-black text-white">
+      <section className="relative h-[78vh] min-h-[560px] w-full overflow-hidden">
+        <div
+          className="absolute inset-0 scale-105 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1505685296765-3a2736de412f?q=80&w=1600&auto=format&fit=crop')",
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+
+        <div className="relative z-10 flex h-full items-end">
+          <div className="mx-auto w-full max-w-6xl px-6 pb-16 md:px-10">
+            <div className="max-w-2xl">
+              <p className="mb-3 text-sm uppercase tracking-[0.35em] text-red-500">
+                Featured Presentation
+              </p>
+
+              <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+                He&apos;s Just Not That Into You
+              </h1>
+
+              <p className="mt-4 max-w-xl text-base leading-7 text-zinc-300 md:text-lg">
+                Enjoy the movie, Amna.
+              </p>
+
+              <button
+                onClick={() => setShowVideo(true)}
+                className="mt-8 inline-flex items-center rounded-md bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-zinc-200"
+              >
+                ▶ Play
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-12 md:px-10">
+        <h2 className="mb-6 text-2xl font-semibold tracking-tight">
+          Now Streaming
+        </h2>
+
+        <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl">
+          {showVideo ? (
+            <div className="aspect-video w-full bg-black">
+              <video
+                className="h-full w-full"
+                controls
+                preload="auto"
+                playsInline
+                src="https://pub-14c26aab9c444b4dafdb3c8a9519aaa1.r2.dev/movie.mp4"
+              />
+            </div>
+          ) : (
+            <div className="aspect-video flex items-center justify-center bg-zinc-950">
+              <button
+                onClick={() => setShowVideo(true)}
+                className="rounded-lg bg-red-600 px-8 py-4 text-sm font-semibold text-white transition hover:bg-red-500"
+              >
+                ▶ Play Video
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-950 p-6 md:p-8">
+          <h3 className="mb-3 text-xl font-semibold tracking-tight">
+            A Message
+          </h3>
+
+          <p className="max-w-3xl text-sm leading-7 text-zinc-300 md:text-base">
+            Hello Amna, this is Cadbury. I&apos;m Ahmad&apos;s AI buddy, and I
+            hope you enjoy this little experience. Sit back, relax, and have a
+            wonderful time watching.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
